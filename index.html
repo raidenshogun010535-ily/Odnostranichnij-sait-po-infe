@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WoodTech Pro — Современные технологии деревообработки</title>
+    <!-- Подключение шрифтов Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --color-primary: #8D6E63; /* Теплый дуб */
+            --color-secondary: #3E2723; /* Темный шоколад/коричневый */
+            --color-accent: #558B2F; /* Эко-зеленый */
+            --color-bg-light: #F5F5F5; /* Светло-серый фон */
+            --color-bg-white: #FFFFFF;
+            --color-text-main: #333333;
+            --color-text-light: #666666;
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text-main);
+            line-height: 1.6;
+            background-color: var(--color-bg-white);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--color-accent);
+            color: white;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-heading);
+        }
+
+        .btn:hover {
+            background-color: #33691E;
+            transform: translateY(-2px);
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--color-text-light);
+            max-width: 700px;
+            margin: 0 auto 50px auto;
+            font-size: 1.1rem;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--color-accent);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--color-accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://placehold.co/1920x1080/3e2723/ffffff?text=Фон:+Работа+ЧПУ+фрезы+по+дереву') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px; /* offset for fixed header */
+        }
+
+        .hero-content h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about {
+            background-color: var(--color-bg-white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--color-text-light);
+        }
+
+        .about-img img {
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* --- TECHNOLOGIES SECTION --- */
+        .technologies {
+            background-color: var(--color-bg-light);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .tech-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-bottom: 3px solid var(--color-accent);
+        }
+
+        .tech-icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--color-primary);
+        }
+
+        .tech-card h3 {
+            font-size: 1.3rem;
+        }
+
+        .tech-card p {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+        }
+
+        /* --- ADVANTAGES SECTION --- */
+        .advantages {
+            background-color: var(--color-secondary);
+            color: white;
+        }
+
+        .advantages .section-title, 
+        .advantages .section-subtitle {
+            color: white;
+        }
+        
+        .advantages .section-subtitle {
+            opacity: 0.8;
+        }
+
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .adv-item i {
+            font-size: 3rem;
+            color: var(--color-accent); /* Зеленый акцент на темном фоне */
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .adv-item h3 {
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .adv-item p {
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+
+        /* --- GALLERY SECTION --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 250px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* --- FAQ SECTION --- */
+        .faq {
+            background-color: var(--color-bg-light);
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-heading);
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--color-accent);
+        }
+
+        .faq-answer {
+            padding: 0 20px 20px 20px;
+            color: var(--color-text-light);
+            display: none; /* JS would toggle this, but for pure CSS demo we can leave it or use details/summary */
+        }
+        
+        /* Using details/summary for native accordion behavior without JS */
+        details summary {
+            list-style: none;
+            padding: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: var(--font-heading);
+            position: relative;
+        }
+        
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details summary::after {
+            content: '+';
+            position: absolute;
+            right: 20px;
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            transition: var(--transition);
+        }
+
+        details[open] summary::after {
+            transform: rotate(45deg);
+        }
+
+        details p {
+            padding: 0 20px 20px 20px;
+            color: var(--color-text-light);
+            margin-top: -10px;
+        }
+
+        /* --- FOOTER & CONTACT --- */
+        footer {
+            background-color: #2D2D2D;
+            color: #ccc;
+            padding-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .contact-info h3 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .contact-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-list span {
+            margin-right: 10px;
+            color: var(--color-accent);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #444;
+            background-color: #333;
+            color: white;
+            border-radius: 4px;
+            font-family: var(--font-body);
+        }
+
+        .contact-form button {
+            width: 100%;
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-container nav {
+                display: none; /* Simplification for mobile menu */
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .about-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">WoodTech<span>Pro</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#technologies">Технологии</a></li>
+                    <li><a href="#advantages">Преимущества</a></li>
+                    <li><a href="#gallery">Галерея</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+            <a href="#contact" class="btn">Консультация</a>
+            <div class="mobile-menu-btn">☰</div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Инновационные технологии деревообработки:<br>от сырья до шедевра</h1>
+            <p>Повышаем эффективность вашего производства с помощью высокоточного ЧПУ, лазерной резки и интеллектуальных систем сушки древесины.</p>
+            <a href="#technologies" class="btn">Узнать подробнее</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding about">
+        <div class="container">
+            <h2 class="section-title">Новая эра столярного дела</h2>
+            <p class="section-subtitle">Как современные методы меняют индустрию и почему это выгодно вашему бизнесу.</p>
+            
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>Точность. Скорость. Экологичность.</h3>
+                    <p>Традиционная деревообработка уходит в прошлое, уступая место автоматизированным комплексам. Мы внедряем решения, которые позволяют минимизировать отходы производства до 5% благодаря оптимизации раскроя.</p>
+                    <p>Современное оборудование обеспечивает микронную точность обработки, что критически важно для сборки сложной мебели и архитектурных элементов. Больше никакой "подгонки на месте" — каждая деталь идеально подходит к другой.</p>
+                    <p>Мы используем только сертифицированную древесину и экологичные составы для обработки, соответствующие стандартам безопасности E1 и E0.</p>
+                </div>
+                <div class="about-img">
+                    <img src="https://placehold.co/600x400/8d6e63/ffffff?text=Современный+цех+деревообработки" alt="Современный цех">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies Section -->
+    <section id="technologies" class="section-padding technologies">
+        <div class="container">
+            <h2 class="section-title">Ключевые технологии</h2>
+            <p class="section-subtitle">Комплексный подход к обработке древесины любой сложности.</p>
+            
+            <div class="tech-grid">
+                <!-- Card 1 -->
+                <div class="tech-card">
+                    <div class="tech-icon">⚙️</div>
+                    <h3>ЧПУ-фрезеровка</h3>
+                    <p>5-осевая обработка позволяет создавать сложные 3D-формы, барельефы и конструктивные элементы с точностью до 0.01 мм. Идеально для серийного производства.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="tech-card">
+                    <div class="tech-icon">🔦</div>
+                    <h3>Лазерная резка</h3>
+                    <p>Бесконтактная технология для тонкой работы. Идеальные края без сколов, возможность гравировки сложных узоров и логотипов на любых породах дерева.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="tech-card">
+                    <div class="tech-icon">🌡️</div>
+                    <h3>Камерная сушка</h3>
+                    <p>Компьютеризированный контроль влажности и температуры предотвращает внутреннее напряжение волокон. Гарантия отсутствия деформации готового изделия.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="tech-card">
+                    <div class="tech-icon">🏗️</div>
+                    <h3>Прессование и склейка</h3>
+                    <p>Изготовление клееного бруса и мебельных щитов. Высокая прочность соединения и стабильность геометрии благодаря вакуумному прессованию.</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="tech-card">
+                    <div class="tech-icon">✨</div>
+                    <h3>UV-лакирование</h3>
+                    <p>Мгновенное отверждение покрытия под ультрафиолетом. Экологично, безопасно, создает сверхпрочный слой, устойчивый к царапинам и влаге.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section id="advantages" class="section-padding advantages">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают нас</h2>
+            <p class="section-subtitle">Мы не просто пилим дерево, мы создаем ценность.</p>
+            
+            <div class="adv-grid">
+                <div class="adv-item">
+                    <i>🌱</i>
+                    <h3>Экологичность</h3>
+                    <p>Используем возобновляемые ресурсы и перерабатываем опилки в топливные брикеты.</p>
+                </div>
+                <div class="adv-item">
+                    <i>🤖</i>
+                    <h3>Автоматизация</h3>
+                    <p>Снижение человеческого фактора гарантирует стабильно высокое качество каждой детали.</p>
+                </div>
+                <div class="adv-item">
+                    <i>📐</i>
+                    <h3>Индивидуальный подход</h3>
+                    <p>Работаем по вашим чертежам или помогаем разработать их с нуля.</p>
+                </div>
+                <div class="adv-item">
+                    <i>🛡️</i>
+                    <h3>Долговечность</h3>
+                    <p>Наши технологии обработки продлевают срок службы изделий из дерева в 2 раза.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Примеры работ</h2>
+            <p class="section-subtitle">Результаты применения наших технологий.</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://placehold.co/400x300/e0e0e0/333?text=Мебель+из+дуба" alt="Мебель">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://placehold.co/400x300/e0e0e0/333?text=Декоративные+панели" alt="Панели">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://placehold.co/400x300/e0e0e0/333?text=Архитектурный+декор" alt="Декор">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://placehold.co/400x300/e0e0e0/333?text=Лазерная+гравировка" alt="Гравировка">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://placehold.co/400x300/e0e0e0/333?text=Лестницы" alt="Лестницы">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://placehold.co/400x300/e0e0e0/333?text=Паркетная+доска" alt="Паркет">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section-padding faq">
+        <div class="container">
+            <h2 class="section-title">Частые вопросы</h2>
+            
+            <div class="faq-container">
+                <details class="faq-item">
+                    <summary>Какие породы дерева лучше подходят для ЧПУ?</summary>
+                    <p>Для фрезеровки лучше всего подходят лиственные породы с однородной структурой: бук, дуб, ясень, клен, а также березовая фанера высших сортов. Хвойные породы (сосна) требуют особой осторожности из-за смолы и перепадов плотности.</p>
+                </details>
+                
+                <details class="faq-item">
+                    <summary>Каковы сроки изготовления заказа?</summary>
+                    <p>Сроки зависят от сложности и объема. Стандартные детали на ЧПУ изготавливаются за 3-5 рабочих дней. Сложные проекты с проектированием 
